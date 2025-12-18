@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Özel</title>
+    <style>
+        /* GENEL AYARLAR VE ARKA PLAN (BACK PLATE) */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+        }
+
+        /* Arka plan renk geçiş animasyonu */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* GÜZEL ALERT (GİRİŞ EKRANI) */
+        #welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+        }
+
+        .alert-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+            max-width: 80%;
+        }
+
+        .alert-box h2 {
+            color: #e73c7e;
+            margin-top: 0;
+        }
+
+        .alert-btn {
+            background: #e73c7e;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.2s;
+        }
+
+        .alert-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* MEKTUP VE İÇERİK ALANI */
+        .container {
+            text-align: center;
+            color: white;
+        }
+
+        .envelope {
+            font-size: 100px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .envelope:hover {
+            transform: scale(1.2);
+        }
+
+        /* Mektup havada süzülme efekti */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Tıklandıktan sonra çıkacak mesaj alanı */
+        #hidden-message {
+            display: none; /* Başlangıçta gizli */
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 400px;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .love-link {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background: #e73c7e;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-overlay">
+        <div class="alert-box">
+            <h2>Sana Özel Bir Sürprizim Var...</h2>
+            <p>Hazırsan aşağıdaki butona tıkla.</p>
+            <button class="alert-btn" onclick="closeAlert()">Hazırım ❤️</button>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div id="envelope-icon" class="envelope" onclick="openLetter()">
+            💌
+        </div>
+
+        <div id="hidden-message">
+            <h3>Sevgilim,</h3>
+            <p>
+                Bu süprizi sana olan hislerimi açıklamak için yaptım. 
+                Her anımda olduğun için teşekkür ederim.
+                Aşağıdaki linkte seni bekleyen bir şey var...
+            </p>
+            <a href="https://drive.google.com/file/d/1rQZR65GcPGOd4GIFO2dFCGAasWLCtWRM/view?usp=drive_link" target="_blank" class="love-link">Buraya Tıkla Aşkım</a>
+        </div>
+
+    </div>
+
+    <script>
+        // Alert'i kapatma fonksiyonu
+        function closeAlert() {
+            const overlay = document.getElementById('welcome-overlay');
+            overlay.style.opacity = '0'; // Yavaşça kaybol
+            setTimeout(() => {
+                overlay.style.display = 'none'; // Tamamen kaldır
+            }, 500);
+        }
+
+        // Mektubu açma fonksiyonu
+        function openLetter() {
+            const envelope = document.getElementById('envelope-icon');
+            const message = document.getElementById('hidden-message');
+
+            // Zarfı gizle
+            envelope.style.display = 'none';
+            
+            // Mesajı göster
+            message.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
